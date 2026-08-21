@@ -5,8 +5,9 @@ POST http://localhost:3000/create-movie
 Content-Type: application/json
 
 {
-    "title": "Carlito's Way",
-    "gender": "Ficção Policial",
+    "title": "Sobrenatural",
+    "age": "2000",
+    "gender": "terror",
     "ageLimit": 16,
     "duration": 144
 }
@@ -19,8 +20,9 @@ PUT http://localhost:3000/edit-movie/1
 Content-Type: application/json
 
 {
-    "title": "Homem-Aranha: Um Novo Dia",
-    "gender": "Ação",
-    "ageLimit": 12,
+    "title": "Minions",
+    "age": "1998",
+    "gender": "animação",
+    "ageLimit": 0,
     "duration": 145
 }

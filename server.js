@@ -1,11 +1,13 @@
 import express from "express"
 import mysql2 from "mysql2"
+import cors from "cors"
 
 const app = express()
 app.use(express.json())
+app.use(cors())
 
 app.get("/all-movies", (request, response) => {
-    const selectCommand = "SELECT * FROM correcao"
+    const selectCommand = "SELECT * FROM filmes_nathallylucas"
 
     sql.query(selectCommand, (error, data) => {
         if (error) {
@@ -18,11 +20,11 @@ app.get("/all-movies", (request, response) => {
 })
 
 app.post("/create-movie", (request, response) => {
-    const { title, gender, ageLimit, duration } = request.body
+    const { title, age, gender, ageLimit, duration } = request.body
  
-    const insertCommand = "INSERT INTO correcao(title, gender, ageLimit, duration) VALUES (?, ?, ?, ?)"
+    const insertCommand = "INSERT INTO filmes_nathallylucas (title, age, gender, ageLimit, duration) VALUES (?, ?, ?, ?, ?)"
  
-    sql.query(insertCommand, [title, gender, ageLimit, duration], (error) => {
+    sql.query(insertCommand, [title, age, gender, ageLimit, duration], (error) => {
         if (error) {
             console.log(error)
             return
@@ -37,7 +39,7 @@ app.post("/create-movie", (request, response) => {
 app.delete("/delete-movie/:id", (request, response) => {
     const { id } = request.params
  
-    const deleteCommand = "DELETE FROM correcao WHERE id=?"
+    const deleteCommand = "DELETE FROM filmes_nathallylucas WHERE id=?"
  
     sql.query(deleteCommand, [id], (error) => {
         if (error) {
@@ -53,11 +55,11 @@ app.delete("/delete-movie/:id", (request, response) => {
 
 app.put("/edit-movie/:id", (request, response) => {
     const { id } = request.params
-    const { title, gender, ageLimit, duration } = request.body
+    const { title, age, gender, ageLimit, duration } = request.body
 
-    const updateCommand = "UPDATE correcao SET title = ?, gender = ?, ageLimit = ?, duration = ? WHERE id = ?"
+    const updateCommand = "UPDATE filmes_nathallylucas SET title = ?, age = ?, gender = ?, ageLimit = ?, duration = ? WHERE id = ?"
 
-    sql.query(updateCommand, [title, gender, ageLimit, duration, id], (error) => {
+    sql.query(updateCommand, [title, age, gender, ageLimit, duration, id], (error) => {
         if (error) {
             console.log(error)
             return
