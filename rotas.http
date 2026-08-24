@@ -5,11 +5,11 @@ POST http://localhost:3000/create-movie
 Content-Type: application/json
 
 {
-    "title": "Sobrenatural",
-    "age": "2000",
-    "gender": "terror",
-    "ageLimit": 16,
-    "duration": 144
+    "title": "Velozes e furiosos 8",
+    "age": "1956",
+    "gender": "ação",
+    "ageLimit": 18,
+    "duration": 149
 }
 
 ###
